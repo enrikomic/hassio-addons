@@ -1,0 +1,54 @@
+---
+configuration:
+  salt:
+    name: Encryption salt
+    description: >-
+      A random string of at least 16 characters used for encryption.
+      Generate one with: openssl rand -base64 24
+  log_level:
+    name: Log level
+    description: Sets the verbosity of Kresus logs.
+  url_prefix:
+    name: URL prefix
+    description: >-
+      If Kresus is served from a subdirectory (e.g. /money), set it here.
+      Leave empty if served from the root.
+  db_type:
+    name: Database type
+    description: >-
+      Use 'sqlite' for a simple file-based database (recommended for home use)
+      or 'postgres' for a PostgreSQL database.
+  db_host:
+    name: Database host
+    description: Hostname or IP address of the PostgreSQL server.
+  db_port:
+    name: Database port
+    description: Port of the PostgreSQL server (default 5432).
+  db_name:
+    name: Database name
+    description: Name of the PostgreSQL database.
+  db_username:
+    name: Database username
+    description: Username for PostgreSQL authentication.
+  db_password:
+    name: Database password
+    description: Password for PostgreSQL authentication.
+  smtp_host:
+    name: SMTP host
+    description: >-
+      Hostname of the SMTP server for email alerts. Leave empty to disable email.
+  smtp_port:
+    name: SMTP port
+    description: Port of the SMTP server (common values: 25, 465, 587).
+  smtp_from:
+    name: SMTP from address
+    description: Email address used as sender for alert emails.
+  smtp_user:
+    name: SMTP username
+    description: Username for SMTP authentication.
+  smtp_password:
+    name: SMTP password
+    description: Password for SMTP authentication.
+  smtp_force_tls:
+    name: Force TLS
+    description: Force TLS for SMTP connections (uses STARTTLS if false).

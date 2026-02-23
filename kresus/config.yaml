@@ -1,0 +1,46 @@
+---
+name: Kresus
+version: "0.1.0"
+slug: kresus
+description: Open source self-hosted personal finance manager
+url: https://kresus.org
+homeassistant: 2024.1.0
+panel_icon: mdi:cash-multiple
+arch:
+  - amd64
+  - aarch64
+  - armv7
+
+init: false
+startup: application
+boot: auto
+
+ports:
+  9876/tcp: 9876
+ports_description:
+  9876/tcp: Kresus web interface
+
+map:
+  - data:rw
+
+options:
+  salt: ""
+  log_level: info
+  db_type: sqlite
+
+schema:
+  salt: str
+  log_level: list(trace|debug|info|warning|error)
+  url_prefix: str?
+  db_type: list(sqlite|postgres)
+  db_host: str?
+  db_port: int(1,65535)?
+  db_name: str?
+  db_username: str?
+  db_password: password?
+  smtp_host: str?
+  smtp_port: int(1,65535)?
+  smtp_from: str?
+  smtp_user: str?
+  smtp_password: password?
+  smtp_force_tls: bool?
